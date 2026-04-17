@@ -32,7 +32,11 @@ function Connect() {
     e.preventDefault();
     const subject = encodeURIComponent(`New inquiry from ${form.name}`);
     const body = encodeURIComponent(`Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`);
-    window.location.href = `mailto:Vyora.ai001@gmail.com?subject=${subject}&body=${body}`;
+    window.open(
+      `https://mail.google.com/mail/?view=cm&fs=1&to=Vyora.ai001@gmail.com&su=${subject}&body=${body}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
     setSent(true);
   };
 
@@ -138,7 +142,7 @@ function Connect() {
                   </p>
                   <p className="flex items-center gap-3 text-foreground">
                     <Mail className="h-4 w-4 text-primary shrink-0" />
-                    <a href="mailto:Vyora.ai001@gmail.com" className="hover:text-primary transition-colors">
+                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=Vyora.ai001@gmail.com" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
                       Vyora.ai001@gmail.com
                     </a>
                   </p>
@@ -171,7 +175,7 @@ function Connect() {
                   <p className="mt-4 font-semibold">{f.name}</p>
                   <p className="text-xs text-muted-foreground mb-4">{f.role}</p>
                   <div className="flex justify-center gap-2">
-                    <a href={`mailto:${f.email}`} aria-label={`Email ${f.name}`}
+                    <a href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(f.email)}`} target="_blank" rel="noopener noreferrer" aria-label={`Email ${f.name}`}
                       className="h-9 w-9 rounded-full border border-border flex items-center justify-center hover:border-primary hover:text-primary transition-all">
                       <Mail className="h-4 w-4" />
                     </a>

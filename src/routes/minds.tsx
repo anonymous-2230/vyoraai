@@ -81,7 +81,9 @@ function Minds() {
 
                   <div className="mt-7 flex flex-wrap gap-3">
                     <a
-                      href={`mailto:${f.email}`}
+                      href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(f.email)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 rounded-full glass border border-border px-4 py-2 text-sm font-medium hover:border-primary/60 hover:-translate-y-0.5 transition-all"
                     >
                       <Mail className="h-4 w-4 text-primary" /> Email
