@@ -142,7 +142,7 @@ function Connect() {
                   </p>
                   <p className="flex items-center gap-3 text-foreground">
                     <Mail className="h-4 w-4 text-primary shrink-0" />
-                    <a href="mailto:Vyora.ai001@gmail.com" className="hover:text-primary transition-colors">
+                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=Vyora.ai001@gmail.com" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
                       Vyora.ai001@gmail.com
                     </a>
                   </p>
