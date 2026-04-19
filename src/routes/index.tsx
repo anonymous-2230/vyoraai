@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { NeuralBackground } from "@/components/NeuralBackground";
 import { CTAButton } from "@/components/CTAButton";
 import { Reveal } from "@/components/Reveal";
+import { JourneyTimeline } from "@/components/JourneyTimeline";
 import { Sparkles, Layers, Target, Lightbulb, Compass } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -65,72 +66,8 @@ function Origin() {
         </div>
       </section>
 
-      {/* OUR STORY */}
-      <section className="relative py-24 sm:py-32">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <p className="text-sm font-medium tracking-widest uppercase text-primary mb-4">Our Story</p>
-            <h2 className="text-4xl sm:text-5xl font-bold mb-12">The Story of <span className="gradient-text">VYORA.AI</span></h2>
-          </Reveal>
-
-          <div className="space-y-6 text-lg leading-relaxed text-muted-foreground">
-            <Reveal delay={50}>
-              <p>
-                VYORA.AI was founded in 2023 by{" "}
-                <span className="text-foreground font-semibold">Muhammad Shehram Mehmood</span> with a clear intention: to build something from the ground up and take it to a global level.
-              </p>
-            </Reveal>
-            <Reveal delay={100}>
-              <p>
-                What started as a solo journey was driven by ambition, curiosity, and the willingness to take risks without certainty.
-              </p>
-            </Reveal>
-            <Reveal delay={150}>
-              <p>
-                Everything changed when Shehram met{" "}
-                <span className="text-foreground font-semibold">Murtaza Raza</span> and{" "}
-                <span className="text-foreground font-semibold">Hussnain Zia Ullah</span> during college. They shared the same mindset, the same hunger to build, and the same long-term vision. What began as individual ambition quickly turned into a strong partnership, and together they formed the core team behind VYORA.AI.
-              </p>
-            </Reveal>
-            <Reveal delay={200}>
-              <p>
-                A defining moment in their journey came during a nationwide competition organized by the Federal Board of Intermediate and Secondary Education in Islamabad. Competing against participants from across Pakistan, the team stayed focused, worked with discipline, and secured{" "}
-                <span className="text-foreground font-semibold">1st position nationwide</span>.
-              </p>
-            </Reveal>
-            <Reveal delay={250}>
-              <p>That achievement was more than just a win. It proved that their skills, thinking, and teamwork could stand at the highest level.</p>
-            </Reveal>
-            <Reveal delay={300}>
-              <p>But the journey wasn't linear.</p>
-            </Reveal>
-            <Reveal delay={350}>
-              <p>
-                Soon after, the team faced a major setback. A betrayal led to a significant financial loss, forcing them into a situation where they had to start again from zero. It was a difficult phase, both professionally and personally.
-              </p>
-            </Reveal>
-            <Reveal delay={400}>
-              <p className="text-foreground font-medium text-xl">Instead of stepping back, they chose to rebuild.</p>
-            </Reveal>
-            <Reveal delay={450}>
-              <p>
-                With limited resources but stronger clarity, they restarted everything with a deeper understanding of risk, trust, and long-term planning. That phase shaped how VYORA.AI operates today — more focused, more strategic, and more disciplined.
-              </p>
-            </Reveal>
-            <Reveal delay={500}>
-              <p>
-                Now, VYORA.AI is actively working on multiple AI-based products across different industries, aiming to create solutions that are not only innovative but also practical and scalable for a global audience.
-              </p>
-            </Reveal>
-            <Reveal delay={550}>
-              <p>This is still the early stage of the journey.</p>
-            </Reveal>
-            <Reveal delay={600}>
-              <p className="text-foreground font-medium">The vision remains the same: to build, to grow, and to create something that lasts.</p>
-            </Reveal>
-          </div>
-        </div>
-      </section>
+      {/* OUR STORY — Journey Timeline */}
+      <JourneyTimeline />
 
       {/* WHAT WE DO */}
       <section className="relative py-24 bg-card/30">
