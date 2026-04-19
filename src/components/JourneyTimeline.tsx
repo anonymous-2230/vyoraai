@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { forwardRef, useEffect, useRef, useState } from "react";
 import { Rocket, Target, Lightbulb, Users, Trophy, Flag, Sparkles } from "lucide-react";
 
 type Milestone = {
