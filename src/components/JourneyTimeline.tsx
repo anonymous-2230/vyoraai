@@ -283,139 +283,128 @@ type YearBlockProps = {
   isActive: boolean;
 };
 
-const YearBlock = (() => {
-  const Inner = (
-    { milestone, isActive }: YearBlockProps,
-    ref: React.Ref<HTMLDivElement>
-  ) => {
-    const localRef = useRef<HTMLDivElement>(null);
-    const [visible, setVisible] = useState(false);
+const YearBlock = forwardRef<HTMLDivElement, YearBlockProps>(function YearBlock(
+  { milestone, isActive },
+  ref
+) {
+  const localRef = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
 
-    // Combine refs
-    const setRefs = (el: HTMLDivElement | null) => {
-      localRef.current = el;
-      if (typeof ref === "function") ref(el);
-      else if (ref) (ref as React.MutableRefObject<HTMLDivElement | null>).current = el;
-    };
+  const setRefs = (el: HTMLDivElement | null) => {
+    localRef.current = el;
+    if (typeof ref === "function") ref(el);
+    else if (ref) (ref as React.MutableRefObject<HTMLDivElement | null>).current = el;
+  };
 
-    useEffect(() => {
-      const el = localRef.current;
-      if (!el) return;
-      const io = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((e) => {
-            if (e.isIntersecting) {
-              setVisible(true);
-              io.disconnect();
-            }
-          });
-        },
-        { threshold: 0.18, rootMargin: "0px 0px -10% 0px" }
-      );
-      io.observe(el);
-      return () => io.disconnect();
-    }, []);
+  useEffect(() => {
+    const el = localRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            setVisible(true);
+            io.disconnect();
+          }
+        });
+      },
+      { threshold: 0.18, rootMargin: "0px 0px -10% 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
-    const Icon = milestone.icon;
+  const Icon = milestone.icon;
 
-    return (
+  return (
+    <div
+      ref={setRefs}
+      id={`year-${milestone.year}${milestone.suffix}`}
+      className="scroll-mt-40"
+    >
       <div
-        ref={setRefs}
-        id={`year-${milestone.year}${milestone.suffix}`}
-        className="scroll-mt-40"
+        className={`group relative rounded-3xl border border-border/60 glass backdrop-blur-xl px-6 sm:px-10 py-10 sm:py-14 transition-all duration-700 ease-out ${
+          visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+        } ${isActive ? "ring-1 ring-primary/40" : ""}`}
+        style={{
+          boxShadow: isActive
+            ? "0 30px 80px -40px color-mix(in oklab, var(--primary) 60%, transparent), 0 0 0 1px color-mix(in oklab, var(--primary) 25%, transparent) inset"
+            : "0 20px 60px -40px color-mix(in oklab, var(--foreground) 40%, transparent)",
+        }}
       >
-        {/* Futuristic container — same style/animation as reference video */}
         <div
-          className={`group relative rounded-3xl border border-border/60 glass backdrop-blur-xl px-6 sm:px-10 py-10 sm:py-14 transition-all duration-700 ease-out ${
-            visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-          } ${isActive ? "ring-1 ring-primary/40" : ""}`}
+          aria-hidden
+          className={`absolute -inset-px rounded-3xl pointer-events-none transition-opacity duration-700 ${
+            isActive ? "opacity-100" : "opacity-0 group-hover:opacity-60"
+          }`}
           style={{
-            boxShadow: isActive
-              ? "0 30px 80px -40px color-mix(in oklab, var(--primary) 60%, transparent), 0 0 0 1px color-mix(in oklab, var(--primary) 25%, transparent) inset"
-              : "0 20px 60px -40px color-mix(in oklab, var(--foreground) 40%, transparent)",
+            background:
+              "radial-gradient(600px circle at 0% 0%, color-mix(in oklab, var(--primary) 20%, transparent), transparent 40%), radial-gradient(600px circle at 100% 100%, color-mix(in oklab, var(--secondary) 20%, transparent), transparent 40%)",
           }}
-        >
-          {/* glow accent */}
-          <div
-            aria-hidden
-            className={`absolute -inset-px rounded-3xl pointer-events-none transition-opacity duration-700 ${
-              isActive ? "opacity-100" : "opacity-0 group-hover:opacity-60"
-            }`}
-            style={{
-              background:
-                "radial-gradient(600px circle at 0% 0%, color-mix(in oklab, var(--primary) 20%, transparent), transparent 40%), radial-gradient(600px circle at 100% 100%, color-mix(in oklab, var(--secondary) 20%, transparent), transparent 40%)",
-            }}
-          />
+        />
 
-          <div className="relative grid md:grid-cols-12 gap-6 md:gap-10 items-start">
-            {/* Big year on the left */}
-            <div className="md:col-span-5 lg:col-span-4">
-              <div className="inline-flex items-center gap-2 rounded-full glass border border-border px-3 py-1 text-xs font-medium tracking-widest uppercase text-primary mb-4">
-                <Icon className="h-3.5 w-3.5" />
-                Chapter {milestone.year + milestone.suffix}
+        <div className="relative grid md:grid-cols-12 gap-6 md:gap-10 items-start">
+          <div className="md:col-span-5 lg:col-span-4">
+            <div className="inline-flex items-center gap-2 rounded-full glass border border-border px-3 py-1 text-xs font-medium tracking-widest uppercase text-primary mb-4">
+              <Icon className="h-3.5 w-3.5" />
+              Chapter {milestone.year + milestone.suffix}
+            </div>
+            <div className="relative leading-none">
+              <div className="text-7xl sm:text-8xl md:text-[8rem] font-black tracking-tight">
+                <span className="text-foreground">{milestone.year}</span>
               </div>
-              <div className="relative leading-none">
-                <div className="text-7xl sm:text-8xl md:text-[8rem] font-black tracking-tight">
-                  <span className="text-foreground">{milestone.year}</span>
-                </div>
-                <div className="text-7xl sm:text-8xl md:text-[8rem] font-black tracking-tight -mt-4 sm:-mt-6">
-                  <span
-                    className="bg-clip-text text-transparent"
-                    style={{
-                      backgroundImage:
-                        "var(--gradient-hero, linear-gradient(135deg, var(--primary), var(--secondary)))",
-                    }}
-                  >
-                    {milestone.suffix}
-                  </span>
-                </div>
-                <div
-                  aria-hidden
-                  className="absolute -bottom-6 left-0 text-7xl sm:text-8xl md:text-[8rem] font-black tracking-tight text-muted-foreground/10 select-none"
+              <div className="text-7xl sm:text-8xl md:text-[8rem] font-black tracking-tight -mt-4 sm:-mt-6">
+                <span
+                  className="bg-clip-text text-transparent"
+                  style={{
+                    backgroundImage:
+                      "var(--gradient-hero, linear-gradient(135deg, var(--primary), var(--secondary)))",
+                  }}
                 >
                   {milestone.suffix}
-                </div>
-                {milestone.label && (
-                  <div className="mt-4 inline-flex items-center gap-2 rounded-full glass border border-border px-3 py-1 text-xs font-medium tracking-widest uppercase text-secondary">
-                    <span className="h-1.5 w-1.5 rounded-full bg-secondary" />
-                    {milestone.label}
-                  </div>
-                )}
+                </span>
               </div>
+              <div
+                aria-hidden
+                className="absolute -bottom-6 left-0 text-7xl sm:text-8xl md:text-[8rem] font-black tracking-tight text-muted-foreground/10 select-none"
+              >
+                {milestone.suffix}
+              </div>
+              {milestone.label && (
+                <div className="mt-4 inline-flex items-center gap-2 rounded-full glass border border-border px-3 py-1 text-xs font-medium tracking-widest uppercase text-secondary">
+                  <span className="h-1.5 w-1.5 rounded-full bg-secondary" />
+                  {milestone.label}
+                </div>
+              )}
             </div>
+          </div>
 
-            {/* Bullets on the right */}
-            <div className="md:col-span-7 lg:col-span-8">
-              <ul className="space-y-5">
-                {milestone.bullets.map((b, i) => (
-                  <li
-                    key={i}
-                    className={`flex items-start gap-4 transition-all duration-700 ${
-                      visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-                    }`}
-                    style={{ transitionDelay: `${150 + i * 110}ms` }}
-                  >
-                    <span
-                      className="mt-2 h-2 w-2 rounded-full bg-primary shrink-0"
-                      style={{
-                        boxShadow:
-                          "0 0 10px color-mix(in oklab, var(--primary) 80%, transparent)",
-                      }}
-                    />
-                    <p className="text-base sm:text-lg leading-relaxed text-muted-foreground">
-                      {b}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <div className="md:col-span-7 lg:col-span-8">
+            <ul className="space-y-5">
+              {milestone.bullets.map((b, i) => (
+                <li
+                  key={i}
+                  className={`flex items-start gap-4 transition-all duration-700 ${
+                    visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+                  }`}
+                  style={{ transitionDelay: `${150 + i * 110}ms` }}
+                >
+                  <span
+                    className="mt-2 h-2 w-2 rounded-full bg-primary shrink-0"
+                    style={{
+                      boxShadow:
+                        "0 0 10px color-mix(in oklab, var(--primary) 80%, transparent)",
+                    }}
+                  />
+                  <p className="text-base sm:text-lg leading-relaxed text-muted-foreground">
+                    {b}
+                  </p>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
-    );
-  };
-  Inner.displayName = "YearBlock";
-  return require("react").forwardRef(Inner) as React.ForwardRefExoticComponent<
-    YearBlockProps & React.RefAttributes<HTMLDivElement>
-  >;
-})();
+    </div>
+  );
+});
