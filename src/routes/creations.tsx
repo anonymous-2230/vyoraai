@@ -41,9 +41,9 @@ function Creations() {
                 <div className="h-12 w-12 rounded-xl flex items-center justify-center shadow-glow" style={{ background: "var(--gradient-hero)" }}>
                   <Stars className="h-6 w-6 text-primary-foreground" />
                 </div>
-                <span className="text-xs tracking-widest uppercase text-primary font-medium">Featured</span>
+                <span className="text-xs tracking-widest uppercase text-secondary font-medium">In Development</span>
               </div>
-              <h3 className="text-2xl sm:text-3xl font-bold mb-3">AI Horoscope Platform</h3>
+              <h3 className="text-2xl sm:text-3xl font-bold mb-3">Horoguide</h3>
               <p className="text-muted-foreground">
                 A modern AI-based horoscope system designed to provide meaningful and personalized insights using data and intelligent analysis.
               </p>
@@ -58,9 +58,9 @@ function Creations() {
                 </div>
                 <span className="text-xs tracking-widest uppercase text-secondary font-medium">In Development</span>
               </div>
-              <h3 className="text-2xl sm:text-3xl font-bold mb-3">Mental Health Platform</h3>
+              <h3 className="text-2xl sm:text-3xl font-bold mb-3">Identical AI</h3>
               <p className="text-muted-foreground">
-                A long-term project focused on mental wellness, tracking, and AI-assisted support with privacy and accessibility as core principles.
+                A modern AI-powered beauty assistant designed to deliver personalized makeup recommendations using real-time analysis of facial features, skin tone, and user preferences.
               </p>
             </div>
           </Reveal>
