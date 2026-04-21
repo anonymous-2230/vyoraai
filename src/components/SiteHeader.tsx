@@ -56,8 +56,8 @@ export function SiteHeader() {
           to="/"
           className="flex items-center justify-center gap-2 px-4 py-2 group"
         >
-          <span className="relative inline-flex h-9 w-9 items-center justify-center rounded-xl overflow-hidden border border-white/30 shadow-[0_0_12px_rgba(255,255,255,0.15)]" style={{ background: "linear-gradient(135deg, #ffffff 0%, #e8e8e8 40%, #ffffff 60%, #f0f0f0 100%)" }}>
-            <img src={vyoraLogo} alt="Vyora.AI Logo" className="h-7 w-7 object-contain" />
+          <span className="relative inline-flex h-10 w-10 items-center justify-center rounded-xl overflow-hidden border border-white/20 shadow-[0_0_16px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.15)]" style={{ background: "linear-gradient(145deg, #1a1a2e 0%, #16213e 40%, #0f3460 70%, #1a1a2e 100%)" }}>
+            <img src={vyoraLogo} alt="Vyora.AI Logo" className="h-7 w-7 object-contain drop-shadow-[0_0_4px_rgba(255,255,255,0.3)]" />
           </span>
           <span className="text-lg sm:text-xl font-bold tracking-tight">
             <span className="gradient-text">VYORA</span>
