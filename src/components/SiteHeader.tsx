@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import vyoraLogoLight from "@/assets/vyora-logo-light.png";
-import vyoraLogoDark from "@/assets/vyora-logo-dark.png";
+import vyoraLogoLight from "@/src/assets/vyora-logo-light.png";
+import vyoraLogoDark from "@/src/assets/vyora-logo-dark.png";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
