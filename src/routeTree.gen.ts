@@ -8,14 +8,14 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-import { Route as rootRouteImport } from './src/routes/__root'
-import { Route as VisionRouteImport } from './src/routes/vision'
-import { Route as PulseRouteImport } from './src/routes/pulse'
-import { Route as MindsRouteImport } from './src/routes/minds'
-import { Route as CreationsRouteImport } from './src/routes/creations'
-import { Route as ConnectRouteImport } from './src/routes/connect'
-import { Route as AboutRouteImport } from './src/routes/about'
-import { Route as IndexRouteImport } from './src/routes/index'
+import { Route as rootRouteImport } from './routes/__root'
+import { Route as VisionRouteImport } from './routes/vision'
+import { Route as PulseRouteImport } from './routes/pulse'
+import { Route as MindsRouteImport } from './routes/minds'
+import { Route as CreationsRouteImport } from './routes/creations'
+import { Route as ConnectRouteImport } from './routes/connect'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as IndexRouteImport } from './routes/index'
 
 const VisionRoute = VisionRouteImport.update({
   id: '/vision',
