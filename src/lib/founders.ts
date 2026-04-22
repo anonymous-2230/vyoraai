@@ -1,6 +1,6 @@
-import shehram from "@/assets/founder-shehram.jpg";
-import murtaza from "@/assets/founder-murtaza.jpg";
-import hussnain from "@/assets/founder-hussnain.jpg";
+import shehram from "@/src/assets/founder-shehram.jpg";
+import murtaza from "@/src/assets/founder-murtaza.jpg";
+import hussnain from "@/src/assets/founder-hussnain.jpg";
 
 export type Founder = {
   name: string;
