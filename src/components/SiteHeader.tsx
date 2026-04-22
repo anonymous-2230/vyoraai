@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import vyoraLogo from "@/assets/vyora-logo.png";
+import vyoraLogoLight from "@/assets/vyora-logo-light.png";
+import vyoraLogoDark from "@/assets/vyora-logo-dark.png";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
@@ -56,9 +57,8 @@ export function SiteHeader() {
           to="/"
           className="flex items-center justify-center gap-2 px-4 py-2 group"
         >
-          <span className="relative inline-flex h-10 w-10 items-center justify-center rounded-xl overflow-hidden border border-white/20 shadow-[0_0_16px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.15)]" style={{ background: "linear-gradient(145deg, #1a1a2e 0%, #16213e 40%, #0f3460 70%, #1a1a2e 100%)" }}>
-            <img src={vyoraLogo} alt="Vyora.AI Logo" className="h-7 w-7 object-contain drop-shadow-[0_0_4px_rgba(255,255,255,0.3)]" />
-          </span>
+          <img src={vyoraLogoLight} alt="Vyora.AI Logo" className="h-9 w-9 object-contain dark:hidden" />
+          <img src={vyoraLogoDark} alt="Vyora.AI Logo" className="h-9 w-9 object-contain hidden dark:block" />
           <span className="text-lg sm:text-xl font-bold tracking-tight">
             <span className="gradient-text">VYORA</span>
             <span className="text-foreground">.AI</span>
