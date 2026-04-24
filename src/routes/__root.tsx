@@ -39,7 +39,7 @@ export const Route = createRootRoute({
           "VYORA.AI is a next-generation AI company creating intelligent mobile and web applications across health, lifestyle, business, and beyond.",
       },
       { name: "author", content: "VYORA.AI" },
-      { property: "og:title", content: "VYORA.AI — Next-Generation AI Products" },
+      { property: "og:title", content: "VYORA.AI — Building AI That Actually Helps People Live Better" },
       {
         property: "og:description",
         content:
@@ -47,6 +47,12 @@ export const Route = createRootRoute({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "VYORA.AI — Building AI That Actually Helps People Live Better" },
+      { name: "description", content: "Vyora AI is a futuristic AI company website showcasing its vision, team, and creations." },
+      { property: "og:description", content: "Vyora AI is a futuristic AI company website showcasing its vision, team, and creations." },
+      { name: "twitter:description", content: "Vyora AI is a futuristic AI company website showcasing its vision, team, and creations." },
+      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/Ibjxc64JEnXucV0b05MoT0WnY0E2/social-images/social-1777022539063-vyora_logo_2.webp" },
+      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/Ibjxc64JEnXucV0b05MoT0WnY0E2/social-images/social-1777022539063-vyora_logo_2.webp" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
