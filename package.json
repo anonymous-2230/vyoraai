@@ -1,9 +1,12 @@
 {
-  "name": "tanstack_start_ts",
+  "name": "vyora-ai",
   "private": true,
   "sideEffects": false,
   "type": "module",
   "packageManager": "npm@10.9.2",
+  "engines": {
+    "node": ">=22.16.0"
+  },
   "scripts": {
     "dev": "vite dev",
     "build": "vite build",
